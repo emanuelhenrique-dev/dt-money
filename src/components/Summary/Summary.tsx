@@ -10,7 +10,7 @@ export function Summary() {
     <SummaryContainer>
       <SummaryCard>
         <header>
-          <span>Entradas</span>
+          <span>Entradas</span>==
           <ArrowCircleUpIcon size={32} color="#00b37e" />
         </header>
 
@@ -26,7 +26,7 @@ export function Summary() {
         <strong>R$ 17.400,00</strong>
       </SummaryCard>
 
-      <SummaryCard variant="green">
+      <SummaryCard $variant="green">
         <header>
           <span>Total</span>
           <CurrencyDollarIcon size={32} color="#fff" />
