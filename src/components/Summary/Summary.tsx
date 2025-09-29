@@ -10,7 +10,7 @@ export function Summary() {
     <SummaryContainer>
       <SummaryCard>
         <header>
-          <span>Entradas</span>==
+          <span>Entradas</span>
           <ArrowCircleUpIcon size={32} color="#00b37e" />
         </header>
 
