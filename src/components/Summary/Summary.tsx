@@ -4,8 +4,12 @@ import {
   CurrencyDollarIcon
 } from '@phosphor-icons/react';
 import { SummaryCard, SummaryContainer } from './Summary.styles';
+import { useTransactions } from '../../contexts/TransactionsContext';
 
 export function Summary() {
+  const { transactions } = useTransactions();
+
+  console.log(transactions);
   return (
     <SummaryContainer>
       <SummaryCard>
