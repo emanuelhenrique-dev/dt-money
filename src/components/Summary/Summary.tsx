@@ -5,6 +5,7 @@ import {
 } from '@phosphor-icons/react';
 import { SummaryCard, SummaryContainer } from './Summary.styles';
 import { useTransactions } from '../../contexts/TransactionsContext';
+import { priceFormatter } from '../../utils/formatters';
 
 export function Summary() {
   const { transactions } = useTransactions();
@@ -37,7 +38,7 @@ export function Summary() {
           <ArrowCircleUpIcon size={32} color="#00b37e" />
         </header>
 
-        <strong>{summary.income}</strong>
+        <strong>{priceFormatter.format(summary.income)}</strong>
       </SummaryCard>
 
       <SummaryCard>
@@ -46,7 +47,7 @@ export function Summary() {
           <ArrowCircleDownIcon size={32} color="#f75a68" />
         </header>
 
-        <strong>{summary.outcome}</strong>
+        <strong>{priceFormatter.format(summary.outcome)}</strong>
       </SummaryCard>
 
       <SummaryCard $variant="green">
@@ -55,7 +56,7 @@ export function Summary() {
           <CurrencyDollarIcon size={32} color="#fff" />
         </header>
 
-        <strong>{summary.total}</strong>
+        <strong>{priceFormatter.format(summary.total)}</strong>
       </SummaryCard>
     </SummaryContainer>
   );
