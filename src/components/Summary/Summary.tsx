@@ -4,32 +4,13 @@ import {
   CurrencyDollarIcon
 } from '@phosphor-icons/react';
 import { SummaryCard, SummaryContainer } from './Summary.styles';
-import { useTransactions } from '../../contexts/TransactionsContext';
+
 import { priceFormatter } from '../../utils/formatters';
+import { useSummary } from '../../hooks/useSummary';
 
 export function Summary() {
-  const { transactions } = useTransactions();
+  const summary = useSummary();
 
-  const summary = transactions.reduce(
-    (acc, transaction) => {
-      if (transaction.type === 'income') {
-        acc.income += transaction.price;
-        acc.total += transaction.price;
-      } else {
-        acc.outcome += transaction.price;
-        acc.total -= transaction.price;
-      }
-
-      return acc;
-    },
-    {
-      income: 0,
-      outcome: 0,
-      total: 0
-    }
-  );
-
-  console.log(transactions);
   return (
     <SummaryContainer>
       <SummaryCard>
