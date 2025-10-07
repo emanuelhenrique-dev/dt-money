@@ -23,6 +23,22 @@
       "category": "Lazer",
       "price": 1980,
       "createdAt": "2022-07-29T19:24:44.505Z"
+    },
+    {
+      "description": "Noteboo Mac",
+      "price": 3570,
+      "category": "Lazer",
+      "type": "outcome",
+      "createdAt": "2025-10-07T17:20:13.902Z",
+      "id": 4
+    },
+    {
+      "description": "Venda de Mesa antinga",
+      "price": 500,
+      "category": "Venda",
+      "type": "income",
+      "createdAt": "2025-10-07T17:21:12.614Z",
+      "id": 5
     }
   ]
 }
