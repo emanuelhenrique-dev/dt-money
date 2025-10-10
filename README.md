@@ -1,73 +1,75 @@
-# React + TypeScript + Vite
+# ⚡ Dt-money React
+<p align="center">
+  
+  <img alt="GitHub All Releases" src="https://img.shields.io/github/downloads/emanuelhenrique-dev/dt-money/total?logo=GitHub&style=flat-square">
+  
+  <img alt="GitHub top language" src="https://img.shields.io/github/languages/top/emanuelhenrique-dev/dt-money" />
+  
+  <img alt="GitHub language count" src="https://img.shields.io/github/languages/count/emanuelhenrique-dev/dt-money" />
+  
+  <img alt="Repository size" src="https://img.shields.io/github/repo-size/emanuelhenrique-dev/dt-money" />
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+  <img alt="GitHub commit activity (branch)" src="https://img.shields.io/github/commit-activity/t/emanuelhenrique-dev/dt-money">
 
-Currently, two official plugins are available:
+  <a href="https://github.com/emanuelhenrique-dev/dt-money/commits/master">
+    <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/emanuelhenrique-dev/dt-money" />
+  </a>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  <a href="https://github.com/emanuelhenrique-dev/dt-money/issues">
+    <img alt="Repository issues" src="https://img.shields.io/github/issues/emanuelhenrique-dev/dt-money" />
+  </a>
+</p>
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Aplicação para registra a entrada e saida e total de fundos.
 
-## Expanding the ESLint configuration
+## 🚀 Tecnologias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Styled-Components
+- Vite
+- Zod (validação de dados)
+- JSON Server
+- Axios
+- zod
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 Funcionalidades
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Integração com API fake (JSON Server)
+- Listagem de itens com dados vindos da API
+- Finalização de pedido com formulário validado na busca
+- Componentes otimizados com memo, useMemo e useCallback
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📝 Coisas aprendidas
+
+Durante o desenvolvimento, algumas experiências importantes foram:  
+
+- Criação de uma API REST fake com JSON Server para simular backend.
+- Otimização de re-renders usando ferramentas de memoização do React.
+- Organização de projeto com separação de responsabilidades (hooks, services, context, etc).
+- Compreensão profunda do ciclo de vida dos componentes e como o React trata atualizações de estado
+
+
+
+## 📝 Otimização
+
+Durante o desenvolvimento, o projeto teve foco em entendimento e controle do ciclo de renderização do React, usando ferramentas como:  
+
+- React.memo para evitar renders desnecessários de componentes.
+- useCallback e useMemo para memoizar funções e valores derivados.
+- useContextSelector (ou abordagem similar) para evitar re-renderizações globais indesejadas.
+- Separação lógica entre componentes puros e conectados.
+- Uso do React DevTools Profiler para identificar gargalos.
+```ts
+// Exemplo de memoização de função com useCallback
+const handleAddToCart = useCallback((item: Product) => {
+  dispatch({ type: 'ADD_ITEM', payload: item });
+}, [dispatch]);
+
+// Exemplo de memoização de valor com useMemo
+const totalItems = useMemo(() => {
+  return cart.reduce((acc, item) => acc + item.quantity, 0);
+}, [cart]);
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
